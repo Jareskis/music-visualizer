@@ -31,6 +31,25 @@
             <input id="file-input" type="file" accept="audio/*" hidden>
             <p id="track-name">No song loaded</p>
             <audio id="audio" controls></audio>
+
+            <div class="style-buttons">
+                <button type="button" class="style-btn active" data-mode="bars">Bars</button>
+                <button type="button" class="style-btn" data-mode="wave">Wave</button>
+                <button type="button" class="style-btn" data-mode="waterfall">Waterfall</button>
+                <button type="button" class="style-btn" data-mode="radial">Radial</button>
+            </div>
+
+            <div class="color-pickers">
+                <label class="color-label">
+                    Color 1
+                    <input type="color" id="color-1" value="#ff3d7f">
+                </label>
+                <label class="color-label">
+                    Color 2
+                    <input type="color" id="color-2" value="#3dd6ff">
+                </label>
+            </div>
+
         </div>
 
     </section>
