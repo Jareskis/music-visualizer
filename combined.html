@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="combined.css">
+</head>
+<body>
+
+    <header>
+        <h1>Music Visualizer</h1>
+    </header>
+
+    <nav class="modes">
+        <button data-mode="bars" class="active">Bars</button>
+        <button data-mode="wave">Wave</button>
+    </nav>
+
+    <main id="stage" class="stage">
+        <canvas id="canvas" aria-label="Music visualization"></canvas>
+
+        <div id="idle" class="idle">
+            <p>Load song to start the show</p>
+        </div>
+    </main>
+
+    <section class="controls">
+        <div class="control">
+            <label id="drop-zone" class="drop-zone" for="file-input">
+                Drop an MP3 or click browse
+            </label>
+            <input id="file-input" type="file" accept="audio/*" hidden>
+            <p id="track-name">No song loaded</p>
+            <audio id="audio" controls></audio>
+        </div>
+    </section>
+
+    <script src="combined.js"></script>
+</body>
+</html>
