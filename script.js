@@ -16,19 +16,32 @@ let waveData;        // shape of the sound wave (wave)
 let smoothWave;      // calmer copy of the wave that moves gradually
 let mode = "bars";   // which style is showing
 
-// ===== User authentication =====
+// ===== Supabase user authentication =====
 
-const currentUser = sessionStorage.getItem("currentUser");
+async function checkAuth() {
+    const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
 
-if (!currentUser) {
-    window.location.replace("login.html");
+    if (error || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    document.getElementById("welcome-user").textContent =
+        `Welcome, ${user.email}`;
 }
 
-document.getElementById("welcome-user").textContent =
-    `Welcome, ${currentUser || ""}`;
+checkAuth();
 
-document.getElementById("logout-btn").addEventListener("click", () => {
-    sessionStorage.removeItem("currentUser");
+// Log out of Supabase
+document.getElementById("logout-btn").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
     window.location.replace("login.html");
 });
 
