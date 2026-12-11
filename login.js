@@ -1,6 +1,5 @@
-
 const loginForm = document.getElementById("login-form");
-const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const showPassword = document.getElementById("show-password");
 const loginMessage = document.getElementById("login-message");
@@ -12,9 +11,15 @@ const subtitle = document.getElementById("subtitle");
 let isRegistering = false;
 
 // Redirect if the user is already logged in
-if (sessionStorage.getItem("currentUser")) {
-    window.location.replace("index.html");
+async function checkSession() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (session) {
+        window.location.replace("index.html");
+    }
 }
+
+checkSession();
 
 // Switch between login and registration
 toggleBtn.addEventListener("click", () => {
@@ -44,63 +49,56 @@ showPassword.addEventListener("change", () => {
 });
 
 // Handle login and registration
-loginForm.addEventListener("submit", (e) => {
+loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const username = usernameInput.value.trim();
+    const email = emailInput.value.trim();
     const password = passwordInput.value;
 
-    const users = JSON.parse(
-        localStorage.getItem("visualizerUsers") || "[]"
-    );
+    loginMessage.textContent = "";
+    loginMessage.style.color = "#ff3d7f";
+    submitBtn.disabled = true;
+    toggleBtn.disabled = true;
 
-    if (!username || !password) {
-        loginMessage.textContent = "Please fill in all fields.";
-        return;
-    }
+    try {
+        if (isRegistering) {
+            // Create a Supabase account
+            const { data, error } = await supabaseClient.auth.signUp({
+                email,
+                password
+            });
 
-    if (isRegistering) {
-        // Check if the username already exists
-        const existingUser = users.find(
-            user => user.username === username
-        );
+            if (error) {
+                loginMessage.textContent = error.message;
+                return;
+            }
 
-        if (existingUser) {
-            loginMessage.textContent = "Username already exists.";
-            return;
-        }
+            if (data.session) {
+                window.location.replace("index.html");
+            } else {
+                loginMessage.style.color = "#3dd6ff";
+                loginMessage.textContent =
+                    "Check your email to confirm your account.";
+            }
 
-        if (password.length < 6) {
-            loginMessage.textContent =
-                "Password must be at least 6 characters.";
-            return;
-        }
-
-        // Save demo account
-        users.push({ username, password });
-
-        localStorage.setItem(
-            "visualizerUsers",
-            JSON.stringify(users)
-        );
-
-        sessionStorage.setItem("currentUser", username);
-        window.location.replace("index.html");
-
-    } else {
-        // Check login credentials
-        const user = users.find(
-            user =>
-                user.username === username &&
-                user.password === password
-        );
-
-        if (user) {
-            sessionStorage.setItem("currentUser", username);
-            window.location.replace("index.html");
         } else {
-            loginMessage.textContent =
-                "Incorrect username or password.";
+            // Log in through Supabase
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            if (error) {
+                loginMessage.textContent = error.message;
+                return;
+            }
+
+            window.location.replace("index.html");
         }
+    } catch (error) {
+        loginMessage.textContent = "Something went wrong. Please try again.";
+    } finally {
+        submitBtn.disabled = false;
+        toggleBtn.disabled = false;
     }
 });
