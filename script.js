@@ -16,6 +16,22 @@ let waveData;        // shape of the sound wave (wave)
 let smoothWave;      // calmer copy of the wave that moves gradually
 let mode = "bars";   // which style is showing
 
+// ===== User authentication =====
+
+const currentUser = sessionStorage.getItem("currentUser");
+
+if (!currentUser) {
+    window.location.replace("login.html");
+}
+
+document.getElementById("welcome-user").textContent =
+    `Welcome, ${currentUser || ""}`;
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+    sessionStorage.removeItem("currentUser");
+    window.location.replace("login.html");
+});
+
 // The two chosen colors, stored as hex text and as red/green/blue numbers
 let color1 = colorPicker1.value;
 let color2 = colorPicker2.value;

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Music Visualizer</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h1>Music Visualizer</h1>
+        <p id="subtitle">Sign in to start the show</p>
+
+        <form id="login-form">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="show-password">
+                <input type="checkbox" id="show-password">
+                <label for="show-password">Show password</label>
+            </div>
+
+            <p id="login-message" role="status"></p>
+
+            <button type="submit" id="submit-btn">Log In</button>
+        </form>
+
+        <p class="account-toggle">
+            <span id="toggle-text">Don't have an account?</span>
+            <button type="button" id="toggle-btn">Sign Up</button>
+        </p>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
